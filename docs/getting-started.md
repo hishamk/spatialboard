@@ -19,8 +19,8 @@ the TipTap core that BlockNote itself runs on (the rich-text node hooks its
 link handling into it, so it must resolve to the same copy):
 
 ```bash
-npm install @blocknote/core@^0.46 @blocknote/react@^0.46 \
-  @blocknote/mantine@^0.46 @mantine/core@^8 @mantine/hooks@^8 \
+npm install @blocknote/core@^0.57.1 @blocknote/react@^0.57.1 \
+  @blocknote/mantine@^0.57.1 @mantine/core@^8 @mantine/hooks@^8 \
   @tiptap/core@^3 @tiptap/pm@^3
 ```
 

@@ -12,11 +12,12 @@ export default defineConfig({
       // ONLY from `blocknote.js`, and `engine.js` pulls no React/CSS/font asset —
       // so each entry carries only the edges it needs.
       entry: {
-        index: resolve(__dirname, "src/index.ts"),
-        blocknote: resolve(__dirname, "src/blocknote.ts"),
-        engine: resolve(__dirname, "src/engine.ts"),
+        index: resolve(import.meta.dirname, "src/index.ts"),
+        blocknote: resolve(import.meta.dirname, "src/blocknote.ts"),
+        engine: resolve(import.meta.dirname, "src/engine.ts"),
       },
       formats: ["es"],
+      cssFileName: "style",
       fileName: (_format, entryName) => `${entryName}.js`,
     },
     rollupOptions: {

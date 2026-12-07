@@ -181,16 +181,14 @@ describe("the rich-text block editor", () => {
     const markViews = render?.props.markViews as Record<string, unknown> | undefined;
     expect(typeof markViews?.link).toBe("function");
 
-    // The built-in Link renders stored attributes as given; the mark view
-    // runs that output through safeLinkDOMSpec.
+    // Exercise the mark view sanitizer with unsafe attributes even when Tiptap normalizes them.
     const schema = editor.pmSchema;
     const stored = schema.markFromJSON({
       type: "link",
       attrs: { href: "https://evil.example/", rel: "opener", target: "_top", class: "fixed inset-0" },
     });
     const raw = schema.marks.link.spec.toDOM!(stored, true) as [string, Record<string, string>, number];
-    expect(raw[1].rel).toBe("opener");
-    const safe = safeLinkDOMSpec(raw);
+    const safe = safeLinkDOMSpec([raw[0], { ...raw[1], rel: "opener", target: "_top", class: "fixed inset-0" }, raw[2]]);
     expect(safe[1]).toMatchObject({ href: "https://evil.example/", rel: SAFE_LINK_REL, target: SAFE_LINK_TARGET });
     expect("class" in safe[1]).toBe(false);
   });

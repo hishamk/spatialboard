@@ -9,8 +9,8 @@ export default defineConfig({
       // Resolve the library to source for HMR while developing inside this repo.
       // (When you copy this example out, drop these aliases — the published
       //  `spatialboard` package resolves on its own.)
-      "spatialboard/style.css": resolve(__dirname, "../../src/styles/index.css"),
-      spatialboard: resolve(__dirname, "../../src/index.ts"),
+      "spatialboard/style.css": resolve(import.meta.dirname, "../../src/styles/index.css"),
+      spatialboard: resolve(import.meta.dirname, "../../src/index.ts"),
     },
   },
 });
